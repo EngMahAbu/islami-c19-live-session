@@ -17,4 +17,7 @@ abstract class AssetsManager {
   static const String rightCorner = "assets/images/img_right_corner.png";
   static const String suraMosque = "assets/images/sura_mosque.png";
   static const String onboardingImage1 = "assets/images/img_onboarding1.png";
+  static const String sebhaTabBackground = "assets/images/sebha_screen_background.png";
+  static const String sebhaHead = "assets/images/sebha_head.png";
+  static const String sebhaBody = "assets/images/sebha_body.png";
 }
