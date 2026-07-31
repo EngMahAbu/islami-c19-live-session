@@ -58,7 +58,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         );
                       });
                     },
-                    child: Text(StringsManager.back),
+                    child: Text(
+                      StringsManager.back,
+                      style: TextStyle(color: ColorsManager.goldColor),
+                    ),
                   )
                 else
                   SizedBox(width: 50),
@@ -70,6 +73,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   onPressed: () {
                     if (_onboardingStateManager.currentIndex ==
                         _onboardingStateManager.pages.length - 1) {
+                      _onboardingStateManager.saveOnboardingFinish();
+                      print('+++++++++++++++++ isOnboardingShown true');
                       Navigator.pushReplacementNamed(
                         context,
                         RoutesManager.homeRouteName,
@@ -88,6 +93,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             _onboardingStateManager.pages.length - 1)
                         ? StringsManager.finish
                         : StringsManager.next,
+                    style: TextStyle(color: ColorsManager.goldColor),
                   ),
                 ),
               ],
@@ -118,9 +124,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   List<Widget> buildPageIndicator(int pagesCount, int currentIndex) {
     return List.generate(
       pagesCount,
-      (index) => (currentIndex == index)
-          ? Container(width: 30, height: 10, color: ColorsManager.goldColor)
-          : Container(width: 10, height: 10, color: ColorsManager.goldColor),
+      (index) => AnimatedContainer(
+        width: (currentIndex == index) ? 30 : 10,
+        duration: Duration(milliseconds: 250),
+        child: Container(
+          height: 10,
+          decoration: BoxDecoration(
+            color: (currentIndex == index)
+                ? ColorsManager.goldColor
+                : ColorsManager.greyColor,
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+      ),
     );
   }
 }
